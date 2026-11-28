@@ -40,7 +40,7 @@ client.on("guildMemberAdd", async (member) => {
       `┃ **Daftarkan dirimu**\n` +
       `» <#1551889625742573650>\n` +
       `┃ **Isi Formulir dan ikuti Verifikasi**\n` +
-      `» [Klik di sini](https://discord.com/channels/1519208503561031731/1553734849251254453)\n` +
+      `» https://discord.com/channels/1519208503561031731/1553734849251254453\n` +
       `┃ **Open cam & say hallo!**\n\n` +
       `Jangan ragu untuk nimbrung dan join voice, *chill*~~`
     )
