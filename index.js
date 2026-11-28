@@ -1,3 +1,4 @@
+
 const {
   Client,
   GatewayIntentBits,
@@ -29,14 +30,6 @@ client.on("guildMemberAdd", async (member) => {
 
   console.log(`Channel ditemukan: ${channel.name}`);
 
-  // Kode embed dan pengiriman pesan tetap di sini
-});
-  const channel = member.guild.channels.cache.get(
-    process.env.WELCOME_CHANNEL_ID
-  );
-
-  if (!channel) return;
-
   const embed = new EmbedBuilder()
     .setColor(0x1677C8)
     .setTitle("Selamat datang di server Equator Garage")
@@ -55,10 +48,16 @@ client.on("guildMemberAdd", async (member) => {
       "https://cdn.discordapp.com/attachments/1519213189328277664/1563046769577951242/20261023_112912.png"
     );
 
-  await channel.send({
-    content: `Selamat datang ${member} di **EQTR**!`,
-    embeds: [embed]
-  });
+  try {
+    await channel.send({
+      content: `Selamat datang ${member} di **EQTR**!`,
+      embeds: [embed]
+    });
+
+    console.log("Pesan welcome berhasil dikirim!");
+  } catch (error) {
+    console.error("Gagal mengirim welcome:", error);
+  }
 });
 
 client.login(process.env.DISCORD_BOT_TOKEN);
