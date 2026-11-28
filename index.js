@@ -16,6 +16,21 @@ client.once("ready", () => {
 });
 
 client.on("guildMemberAdd", async (member) => {
+  console.log(`Anggota baru terdeteksi: ${member.user.tag}`);
+
+  const channel = member.guild.channels.cache.get(
+    process.env.WELCOME_CHANNEL_ID
+  );
+
+  if (!channel) {
+    console.log("ERROR: Channel welcome tidak ditemukan!");
+    return;
+  }
+
+  console.log(`Channel ditemukan: ${channel.name}`);
+
+  // Kode embed dan pengiriman pesan tetap di sini
+});
   const channel = member.guild.channels.cache.get(
     process.env.WELCOME_CHANNEL_ID
   );
